@@ -1,0 +1,46 @@
+﻿@model Google2FADemo.Models.LoginModel
+
+@{
+    ViewBag.Title = "Login";
+}
+
+<center>
+    <h2>Loogin Page</h2>
+    @if (ViewBag.Status == null || !ViewBag.Status)
+    {
+        <div>@ViewBag.Message</div>
+        <form asp-action="Login">
+            <div class="form-group">
+                <label for="UserName" class=" ">UserName : </label>
+                <input asp-for="UserName" type="text" class="form-control"/>
+            </div>
+            <div class="form-group">
+                <label for="Password" class="">UserName : </label>
+                <input asp-for="Password" type="text" class="form-control" />
+            </div>
+            <button type="submit">Login</button>
+        </form>
+    }
+    else
+    {
+        <div>@ViewBag.Message</div>
+        if (!ViewBag.isSetupCodeGenerated)
+        {
+            <div>
+                <img src="@ViewBag.BarcodeImageUrl" width="300" height="300"/>
+            </div>
+            <div>
+                Manual Setup Code : @ViewBag.SetupCode
+            </div>
+        }
+        <div>
+            <form asp-action="TwoFactorAuthenticate" method="POST">
+                <label for="UserName">TOTP : </label>
+                <input type="text" name="CodeDigit"/>
+                <input type="submit" class="btn btn-success"/>
+            </form>
+
+        </div>
+    }
+</center>
+ 

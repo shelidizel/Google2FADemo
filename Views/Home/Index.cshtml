@@ -1,0 +1,12 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    @if (Context.Session.GetString("UserName") != null)
+    {
+        <h2>
+            Welcome Mr. @Context.Session.GetString("UserName")
+        </h2>
+    }
+</div>
